@@ -1,0 +1,55 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: black;
+    width: 100vh;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.item { grid-area: item; }
+.item0 { grid-area: item0; }
+.item1 { grid-area: item1; }
+.item2 { grid-area: item2; }
+.item3 { grid-area: item3; }
+.item4 { grid-area: item4; }
+.item5 { grid-area: item5; }
+.item6 { grid-area: item6; }
+.item7 { grid-area: item7; }
+.item8 { grid-area: item8; }
+.item9 { grid-area: item9; }
+.item10 { grid-area: item10; }
+.item11 { grid-area: item11; }
+.item12 { grid-area: item12; }
+.item13 { grid-area: item13; }
+.item14 { grid-area: item14; }
+.igual { grid-area: igual; }
+
+
+.calculadora{
+    background-color: #252525;
+    border-radius: 15px;
+    width: 200px;
+    height: 280px;
+    padding: 20px;
+    gap: 8px;
+    display: grid;
+    justify-content: center;
+    grid-template-areas: 
+    'item item item item'
+    'item0 item0 item0 item1'
+    'item4 item5 item6 item2'
+    'item8 item9 item10 item3'
+    'item11 item12 item13 item7'
+    'item14 item14 igual igual';
+}
+
+.item {
+    grid-area: item;
+    text-align: center;
+}
+
