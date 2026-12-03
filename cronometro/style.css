@@ -1,0 +1,105 @@
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #2b2b2b;
+      padding: 16px;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      max-width: 780px;
+      min-height: 360px;
+      background-color: #666666;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .cronometro-area {
+      flex: 1.4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 32px;
+      gap: 24px;
+    }
+
+    #display {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: #d6d6d6;
+    }
+
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background-color: #e6e4e1;
+      color: #3a3a3a;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #ffffff;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .paradas-area {
+      flex: 1;
+      background-color: #d9d7d4;
+      padding: 28px 24px;
+      color: #222222;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .paradas-area h2 {
+      text-align: center;
+      font-size: 1.35rem;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    ol {
+      padding-left: 22px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+    }
+
+    li {
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    li:nth-child(even) {
+      background-color: #cfd8ec;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        flex-direction: column;
+      }
+    }

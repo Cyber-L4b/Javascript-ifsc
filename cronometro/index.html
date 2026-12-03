@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <title>Cronômetro</title>
+  
+</head>
+<body>
+  <main class="container">
+    <section class="cronometro-area">
+      <div id="display">00:00:00</div>
+
+      <div class="controles">
+        <button id="botaoIniciar">Iniciar</button>
+        <button id="botaoPausar">Pausar</button>
+        <button id="botaoParada">Marcar Parada</button>
+        <button id="botaoZerar">✓ Zerar</button>
+      </div>
+    </section>
+
+    <aside class="paradas-area">
+      <h2>Paradas</h2>
+      <ol id="listaParadas"></ol>
+    </aside>
+  </main>
+
+  <script>
+    const displayEl = document.getElementById("display");
+    const listaParadasEl = document.getElementById("listaParadas");
+    const poIniciar = document.getElementById("botaoIniciar");
+    const botaoPausar = document.getElementById("botaoPausar");
+    const botaoParada = document.getElementById("botaoParada");
+    const botaoZerar = document.getElementById("botaoZerar");
+
+    let intervaloId = null;
+    let tempoAcumuladoMs = 0;
+    let inicioAtualMs = null;   
+
+
+    function formatarTempo(ms) {
+      const totalSegundos = Math.floor(ms / 1000);
+      const horas = Math.floor(totalSegundos / 3600);
+      const minutos = Math.floor((totalSegundos % 3600) / 60);
+      const segundos = totalSegundos % 60;
+
+      const hh = String(horas).padStart(2, "0");
+      const mm = String(minutos).padStart(2, "0");
+      const ss = String(segundos).padStart(2, "0");
+
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function obterTempoDecorridoMs() {
+      if (inicioAtualMs !== null) {
+        return tempoAcumuladoMs + (Date.now() - inicioAtualMs);
+      }
+      return tempoAcumuladoMs;
+    }
+
+    function atualizarInterface() {
+      displayEl.textContent = formatarTempo(obterTempoDecorridoMs());
+    }
+
+    function registrarParada(textoTempo) {
+      const item = document.createElement("li");
+      item.textContent = textoTempo;
+      listaParadasEl.appendChild(item);
+    }
+
+    function iniciar() {
+      if (intervaloId !== null) return; 
+
+      inicioAtualMs = Date.now();
+      atualizarInterface();
+
+      intervaloId = setInterval(() => {
+        atualizarInterface();
+      }, 200); 
+    }
+
+    function pausar() {
+      if (intervaloId === null) return;
+
+      
+      tempoAcumuladoMs = obterTempoDecorridoMs();
+      inicioAtualMs = null;
+      clearInterval(intervaloId);
+      intervaloId = null;
+      atualizarInterface();
+    }
+
+    function zerar() {
+      const tempoAtualFormatado = formatarTempo(obterTempoDecorridoMs());
+
+      if (obterTempoDecorridoMs() > 0) {
+        registrarParada(tempoAtualFormatado);
+      }
+
+      clearInterval(intervaloId);
+      intervaloId = null;
+      tempoAcumuladoMs = 0;
+      inicioAtualMs = null;
+      displayEl.textContent = "00:00:00";
+    }
+
+    botaoIniciar.addEventListener("click", iniciar);
+    botaoPausar.addEventListener("click", pausar);
+    botaoParada.addEventListener("click", () => {
+      registrarParada(formatarTempo(obterTempoDecorridoMs()));
+    });
+    botaoZerar.addEventListener("click", zerar);
+
+
+    iniciar();
+  </script>
+</body>
+</html>
